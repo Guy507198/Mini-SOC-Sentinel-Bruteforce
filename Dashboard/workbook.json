@@ -1,0 +1,136 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "## New workbook\n---\n\nWelcome to your new workbook.  This area will display text formatted as markdown.\n\n\nWe've included a basic analytics query to get you started. Use the `Edit` button below each section to configure it or add more sections."
+      },
+      "name": "text - 2",
+      "id": "be122bc5-6576-438d-a699-8b23af7f8533"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "union withsource=_TableName *\n| summarize Count=count() by _TableName\n| render barchart",
+        "size": 1,
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 2",
+      "id": "d71b68be-5b43-40f1-87f6-533ca788d9cb"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "Syslog\r\n| where HostName == \"VM-Ubuntu-SOC\"\r\n| where SyslogMessage contains \"Failed password\"\r\n| where TimeGenerated > ago(24h)\r\n| summarize CountSSHFailed = count()\r\n",
+        "size": 0,
+        "title": "Total SSH Failed (24h)",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "stat",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 2",
+      "id": "dda0c172-0aa7-412f-b48b-eaab62ffe80e"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "Syslog\r\n| where HostName == \"VM-Ubuntu-SOC\"\r\n| where SyslogMessage contains \"Failed password\"\r\n| extend AttackerIP = extract(\"from ([0-9.]+)\", 1, SyslogMessage)\r\n| summarize Count = count() by AttackerIP\r\n| top 10 by Count desc\r\n",
+        "size": 0,
+        "title": "Top SSH Attacker IPs",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 3",
+      "id": "650532cd-7dbd-4a00-a431-045fb404b7a8"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "Syslog\r\n| where HostName == \"VM-Ubuntu-SOC\"\r\n| where SyslogMessage contains \"Failed password\"\r\n| summarize Attempts = count() by bin(TimeGenerated, 1m)\r\n| order by TimeGenerated asc\r\n",
+        "size": 0,
+        "title": "SSH Brute Force Timeline",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "timechart",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 4",
+      "id": "83eca17c-de6e-42f9-8342-df82833bc428"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "Syslog\r\n| where HostName == \"VM-Ubuntu-SOC\"\r\n| where SyslogMessage contains \"Failed\"\r\n| project TimeGenerated, SyslogMessage, Computer, Facility, SeverityLevel\r\n| take 200\r\n",
+        "size": 0,
+        "title": "Raw Logs – SSH Failed Attempts",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "table",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 5",
+      "id": "075f8a31-d563-4520-978d-066234ee5882"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "Syslog\r\n| where HostName == \"VM-Ubuntu-SOC\"\r\n| where SyslogMessage contains \"Accepted password\"\r\n| summarize SuccessfulConnections = count()\r\n",
+        "size": 0,
+        "title": "SSH Successful Connections",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "stat",
+        "crossComponentResources": [
+          "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+        ]
+      },
+      "name": "query - 6",
+      "id": "0b7b8c10-dbf0-4949-b873-a285993732c9"
+    }
+  ],
+  "isLocked": false,
+  "fallbackResourceIds": [
+    "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+  ],
+  "fromTemplateId": "sentinel-UserWorkbook",
+  "context": {
+    "ownerId": "/subscriptions/58b9a27b-8403-4133-bbbe-a2569f352efd/resourcegroups/rg-minisoc/providers/microsoft.operationalinsights/workspaces/law-minisoc"
+  }
+}

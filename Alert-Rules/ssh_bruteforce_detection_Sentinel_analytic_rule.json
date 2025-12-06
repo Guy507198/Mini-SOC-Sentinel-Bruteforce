@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workspace": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/<GUID-REDIGE>')]",
+      "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/<GUID-REDIGE>')]",
+      "type": "Microsoft.OperationalInsights/workspaces/providers/alertRules",
+      "kind": "Scheduled",
+      "apiVersion": "2023-12-01-preview",
+      "properties": {
+        "displayName": "SSH Brute Force Detection – Ubuntu",
+        "description": "Detects multiple failed SSH authentication attempts from a single external IP address targeting the Ubuntu VM.",
+        "severity": "Medium",
+        "enabled": true,
+        "query": "let threshold = 5;\nSyslog\n| where HostName == \"<NOM_VM>\"\n| where Facility == \"auth\"\n| where SyslogMessage contains \"Failed password\"\n| summarize FailedCount = count(), FirstAttempt = min(TimeGenerated), LastAttempt = max(TimeGenerated) by IP = extract(\"from ([0-9.]+)\", 1, SyslogMessage)\n| where FailedCount >= threshold",
+        "queryFrequency": "PT5M",
+        "queryPeriod": "PT10M",
+        "triggerOperator": "GreaterThan",
+        "triggerThreshold": 0,
+        "suppressionDuration": "PT5H",
+        "suppressionEnabled": false,
+        "tactics": ["CredentialAccess"],
+        "techniques": ["T1110"],
+        "eventGroupingSettings": {
+          "aggregationKind": "SingleAlert"
+        }
+      }
+    }
+  ]
+}
